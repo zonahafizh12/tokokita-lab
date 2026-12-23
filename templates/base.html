@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}TokoKita{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">Toko<span>Kita</span></div>
+    <nav>
+      <a href="/">Beranda</a>
+      <a href="/contact">Kontak</a>
+      {% if user %}
+        <a href="/dashboard">Dashboard</a>
+        <a href="/redeem">Tukar Poin</a>
+        <a href="/logout">Logout ({{ user.username }})</a>
+      {% else %}
+        <a href="/login">Login</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>TokoKita &mdash; Lab latihan internal. Bukan toko sungguhan.</footer>
+</body>
+</html>

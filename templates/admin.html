@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel - TokoKita{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Panel Admin</h2>
+  <p class="muted">Payment Gateway API Key: <code>{{ api_key }}</code></p>
+  <table>
+    <tr><th>Username</th><th>Password</th><th>Nama</th><th>Email</th><th>No HP</th><th>Role</th></tr>
+    {% for u in users %}
+    <tr>
+      <td>{{ u['username'] }}</td>
+      <td>{{ u['password'] }}</td>
+      <td>{{ u['full_name'] }}</td>
+      <td>{{ u['email'] }}</td>
+      <td>{{ u['phone'] }}</td>
+      <td>{{ u['role'] }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Login - TokoKita{% endblock %}
+{% block content %}
+<div class="card" style="max-width:380px; margin:0 auto;">
+  <h2>Login Akun</h2>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form action="/login" method="post">
+    <label>Username</label>
+    <input type="text" name="username" required>
+    <label>Password</label>
+    <input type="password" name="password" required>
+    <button class="btn" type="submit" style="width:100%">Masuk</button>
+  </form>
+</div>
+{% endblock %}

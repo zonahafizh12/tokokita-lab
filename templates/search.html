@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Hasil Pencarian - TokoKita{% endblock %}
+{% block content %}
+<div class="card">
+  <form action="/search" method="get">
+    <input type="text" name="q" value="{{ q }}" placeholder="Cari produk...">
+    <button class="btn" type="submit">Cari</button>
+  </form>
+  {% if q %}
+  <h3>Hasil pencarian untuk: {{ q|safe }}</h3>
+  {% endif %}
+</div>
+<div class="product-grid">
+  {% for p in results %}
+  <div class="product-card">
+    <h3><a href="/product/{{ p['id'] }}">{{ p['name'] }}</a></h3>
+    <p class="price">{{ p['description'] }}</p>
+    <p class="price">Rp {{ p['price'] }}</p>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

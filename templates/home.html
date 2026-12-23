@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}TokoKita - Belanja Online{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Selamat datang di TokoKita</h1>
+  <p class="muted">Cari produk favoritmu di kotak pencarian berikut.</p>
+  <form action="/search" method="get">
+    <input type="text" name="q" placeholder="Cari produk...">
+    <button class="btn" type="submit">Cari</button>
+  </form>
+</div>
+
+<h2>Produk Pilihan</h2>
+<div class="product-grid">
+  {% for p in products %}
+  <div class="product-card">
+    <h3><a href="/product/{{ p['id'] }}">{{ p['name'] }}</a></h3>
+    <p class="muted">{{ p['description'] }}</p>
+    <p class="price">Rp {{ "{:,}".format(p['price']).replace(",", ".") }}</p>
+    <a class="btn" href="/product/{{ p['id'] }}">Lihat Detail</a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

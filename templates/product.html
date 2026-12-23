@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ product['name'] }} - TokoKita{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>{{ product['name'] }}</h2>
+  <p>{{ product['description'] }}</p>
+  <p class="price">Rp {{ "{:,}".format(product['price']).replace(",", ".") }}</p>
+  <p class="muted">Stok: {{ product['stock'] }}</p>
+</div>
+
+<div class="card">
+  <h3>Ulasan Pembeli</h3>
+  {% for r in reviews %}
+  <div class="review">
+    <strong>{{ r['username'] }}:</strong> {{ r['comment']|safe }}
+  </div>
+  {% else %}
+  <p class="muted">Belum ada ulasan.</p>
+  {% endfor %}
+
+  <h4>Tulis Ulasan</h4>
+  <form action="/product/{{ product['id'] }}/review" method="post">
+    <label>Nama</label>
+    <input type="text" name="username" placeholder="Nama kamu">
+    <label>Komentar</label>
+    <textarea name="comment" rows="3" placeholder="Bagaimana produk ini?"></textarea>
+    <button class="btn" type="submit">Kirim Ulasan</button>
+  </form>
+</div>
+{% endblock %}

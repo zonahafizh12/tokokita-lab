@@ -1,0 +1,56 @@
+* { box-sizing: border-box; }
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: #f4f6f8;
+  color: #1a1a1a;
+}
+header {
+  background: #1f2d3d;
+  color: #fff;
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header a { color: #fff; text-decoration: none; margin-left: 16px; font-size: 14px; }
+header .brand { font-weight: bold; font-size: 20px; }
+header .brand span { color: #ff8c42; }
+main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+.card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.product-card { background: #fff; border-radius: 8px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.product-card h3 { margin: 8px 0 4px; font-size: 16px; }
+.price { color: #ff8c42; font-weight: bold; }
+.btn {
+  display: inline-block;
+  background: #ff8c42;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 14px;
+}
+input[type=text], input[type=password], textarea {
+  width: 100%;
+  padding: 8px;
+  margin: 6px 0 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.error { color: #c0392b; font-weight: bold; }
+.success { color: #27ae60; font-weight: bold; }
+.muted { color: #777; font-size: 13px; }
+.review { border-top: 1px solid #eee; padding: 8px 0; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; font-size: 14px; }
+footer { text-align: center; color: #999; font-size: 12px; padding: 24px; }

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - TokoKita{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Pesanan Saya</h2>
+  {% if orders %}
+  <table>
+    <tr><th>ID Pesanan</th><th>Produk</th><th>Total</th><th>Status</th></tr>
+    {% for o in orders %}
+    <tr>
+      <td><a href="/order/{{ o['id'] }}">#{{ o['id'] }}</a></td>
+      <td>{{ o['product_name'] }}</td>
+      <td>Rp {{ "{:,}".format(o['total']).replace(",", ".") }}</td>
+      <td>{{ o['status'] }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="muted">Belum ada pesanan.</p>
+  {% endif %}
+</div>
+{% endblock %}

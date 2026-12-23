@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Tukar Poin - TokoKita{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Tukar Poin Reward</h2>
+  {% if message %}<p class="success">{{ message }}</p>{% endif %}
+  {% if user %}
+  <p class="muted">Masukkan jumlah poin yang ingin ditukar jadi voucher belanja.</p>
+  <form action="/redeem" method="get">
+    <input type="text" name="points" placeholder="Jumlah poin">
+    <button class="btn" type="submit">Tukar Sekarang</button>
+  </form>
+  {% else %}
+  <p class="muted">Silakan <a href="/login">login</a> dahulu.</p>
+  {% endif %}
+</div>
+{% endblock %}

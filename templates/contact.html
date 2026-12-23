@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Kontak Kami - TokoKita{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Hubungi Kami</h2>
+  {% if sent %}
+  <div class="card" style="background:#f9f9f9;">
+    <p class="success">Pesan terkirim, terima kasih!</p>
+    <p>Dari: {{ name|safe }}</p>
+    <p>Pesan: {{ msg|safe }}</p>
+  </div>
+  {% endif %}
+  <form action="/contact" method="post">
+    <label>Nama</label>
+    <input type="text" name="name" required>
+    <label>Pesan</label>
+    <textarea name="message" rows="4" required></textarea>
+    <button class="btn" type="submit">Kirim</button>
+  </form>
+</div>
+{% endblock %}
